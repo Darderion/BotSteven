@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101225">
+  <meta name="description" content="Seven little challenges. One very satisfying finish.">
+  <title>BotSteven · The Seven</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="#top"><span class="brand-icon">✳</span> BOTSTEVEN <span class="brand-small">/ THE SEVEN</span></a><span class="top-label">A LITTLE CHALLENGE FOR YOU <span>✦</span></span></header>
+    <section class="hero" id="top">
+      <div class="eyebrow"><span></span> YOUR MISSION AWAITS</div>
+      <h1>Seven tasks.<br><em>One victory.</em></h1>
+      <p>Got the answers? Put your knowledge to the test and collect all seven wins. Your progress stays right here, ready whenever you are.</p>
+      <a class="hero-link" href="#tasks">LET'S DO THIS <span>↘</span></a>
+      <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-star">✳</div><span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="spark spark-c">✦</span></div>
+    </section>
+    <section class="progress-panel" aria-label="Your progress"><div><div class="section-kicker">THE SCOREBOARD</div><h2>Your progress <span>✦</span></h2></div><div class="progress-right"><strong id="progress-count">0 <small>/ 7</small></strong><div class="progress-track" role="progressbar" aria-label="Tasks completed" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><div id="progress-fill"></div></div><span id="progress-message">Every great run starts somewhere.</span></div></section>
+    <section class="tasks-section" id="tasks"><div class="section-heading"><div><div class="section-kicker">THE MAIN EVENT</div><h2>Make your mark<span class="heading-dot">.</span></h2><p>One answer at a time. You've got this.</p></div><span class="task-count">07 TASKS <span>✳</span></span></div><div id="tasks-list" class="tasks-list"></div></section>
+    <footer><div><span class="brand-icon">✳</span> BOTSTEVEN <span class="footer-note">MADE FOR THE MOMENT OF YES.</span></div><button id="clear" class="clear-button" type="button">Clear completion</button></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div><div id="confetti" aria-hidden="true"></div>
+</body>
+</html>
