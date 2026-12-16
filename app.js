@@ -1,15 +1,68 @@
 'use strict';
-// Change these labels when the actual questions are ready.
+// Answers are stored as SHA-256 digests. See README for the limits of client-side obscurity.
 const tasks = [
-  { title: 'Task 1', hint: 'Enter your answer.', hash: 'fa8532b22fc03e5cb0ca7b0e1c8a418bb78c48b47f41c5a189504040aafa532e' },
-  { title: 'Task 2', hint: 'Enter your answer.', hash: 'bbbd2de04475334f54bf3bf6327cda36acac1b178c1ec688900995d9631ba5a8' },
-  { title: 'Task 3', hint: 'Enter your answer.', hash: '4be2e36e536816e7fe20b13274ea5a9d4879850a1218131231b723f43554cc9c' },
-  { title: 'Task 4', hint: 'Enter a number greater than 10.', minimum: 10 },
-  { title: 'Task 5', hint: 'Enter a number greater than 5.', minimum: 5 },
-  { title: 'Task 6', hint: 'Enter your answer.', hash: 'd6cd231e5b3f9fa9b4d36262674a9169e7156987a3a7788d83e7f15909c21994' },
-  { title: 'Task 7', hint: 'Enter your answer, including any punctuation or tags.', hash: '0e68fe5a667d0fe3e2bcbc92053dc9dee8efb8e793c782e1b9a5c0edacf2a81f' }
+  {
+    "title": "Задание 1",
+    "question": "Сколько людей могут гордо говорить о том, что играют в команде, которая включала или ещё включает ЛеБрона Джеймса? (Не включая, конечно же, самого ЛеБрона Джеймса)",
+    "hint": "Пример ответа: 50",
+    "hashes": [
+      "124aa63580c126288718803c727f81d852df1416e7c17515f600bcb67f3864fa"
+    ]
+  },
+  {
+    "title": "Задание 2",
+    "question": "Сколько было Леброну, когда он играл свои лучшие сезоны по забитым мячам? Выведите возраста для Top-3 сезонов",
+    "hint": "Пример ответа: 21, 20, 23",
+    "hashes": [
+      "4f90c0dfd793435d34879aa05b260095e87b1d31f7f6b700dadff061ec2e6bdc"
+    ]
+  },
+  {
+    "title": "Задание 3",
+    "question": "Сколько людей в NBA могут похвастаться тем, что они из той же страны, что и ЛеБрон Джеймс?",
+    "hint": "Пример ответа: 250",
+    "hashes": [
+      "4f1ac5aba4a7583c6e2b85e083a3a0f42f78b25d672dc0d42552fbd537de3337"
+    ]
+  },
+  {
+    "title": "Задание 4",
+    "question": "Среди всех выпускников колледжа \"Coppin_State\", какой заработал больше всего ассистов в играх?",
+    "hint": "Пример ответа: Larry_Bird",
+    "hashes": [
+      "228a1021b1a5dae970f5a78499b84ffee91c1e6b1db5456816329faf5def0299"
+    ]
+  },
+  {
+    "title": "Задание 5",
+    "question": "\"Once is happenstance. Twice is coincidence. Three times is enemy action.\"\n\nНайдите страны, которые, по мнению процитированного персонажа из Джеймса Бонда, попали в NBA в качестве \"совпадения\" (эти страны представлены двумя игроками). Какая из них имеет самое короткое название?",
+    "hint": "Пример ответа: USA",
+    "hashes": [
+      "e01b664522b1dd074cd86d81b412846ad8ef7543b37197609b63a7cd7b61cfe0"
+    ]
+  },
+  {
+    "title": "Задание 6",
+    "question": "Какой игрок из этой страны имеет наименьшее среднее значение \"rebounds\"?",
+    "hint": "Пример ответа: Somali_pirate",
+    "hashes": [
+      "3a57f81d2ca180812cc15020c540bb8ee54a230a3be119d4cbd53c20ec931463"
+    ]
+  },
+  {
+    "title": "Задание 7",
+    "question": "ЛеБрон Джеймс узнал о том, что в такой мало представленной на профессиональной сцене стране есть человек, который в одном из сезонов смог получить значение, близкое к минимальному значению у ЛеБрона. Изумленный таким талантом, ЛеБрон решил найти общего знакомого- человека, который бы играл и с ЛеБроном, и с тем малоизвестным талантом, чтобы тот мог познакомить их. Зная, что в NBA не одна сотня игроков, ЛеБрон приготовился к тому, что одного знакомого может не хватить- может понадобится целая цепочка знакомых. Напишите эту цепочку в том порядке, в котором игроки будут узнавать о необходимости организации такой встречи",
+    "hint": "Пример ответа: Larry_Bird, Michael_Jordan, Mike_Tyson",
+    "hashes": [
+      "7ece051b8621b02fc4f986627665067f85821383d98a75df9fd9ebef52a5e8b8",
+      "a195df232e09febd97a961a6347dd56b9267220a05201784abba06ca6e776ee5",
+      "436254c023885533388a42ccf841b650d3a67b2eb1487534a39f95f84a1c9853",
+      "afaf84022a1d8cda31d3fdfd2c57a467d7e5602467ee4a37ae1e9ce98a89a7b7",
+      "a85c8283de9a906cb7bb2da3726f62ec7558893e53a067607792b9f31062dcce"
+    ]
+  }
 ];
-const storageKey = 'botsteven-completion-v1';
+const storageKey = 'botsteven-completion-v2';
 let completed = Array(tasks.length).fill(false);
 try { const saved = JSON.parse(localStorage.getItem(storageKey)); if (Array.isArray(saved)) completed = tasks.map((_, i) => saved[i] === true); } catch (_) { /* Storage can be unavailable or contain invalid data. */ }
 const list = document.querySelector('#tasks-list');
@@ -38,17 +91,18 @@ function celebrate(big) {
 async function checkAnswer(task, index, input) {
   const value = input.trim();
   if (!value) return false;
-  if (task.minimum !== undefined) return Number.isFinite(Number(value)) && Number(value) > task.minimum;
-  const bytes = new TextEncoder().encode(`botsteven-v1:${index + 1}:${value.toLowerCase()}`);
+  const normalized = value.toLowerCase().split(',').map(part => part.trim()).join(',');
+  const bytes = new TextEncoder().encode(`botsteven-v2:${index + 1}:${normalized}`);
   const digest = await crypto.subtle.digest('SHA-256', bytes);
-  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('') === task.hash;
+  const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+  return task.hashes.includes(hash);
 }
 function render() {
   list.replaceChildren();
   tasks.forEach((task, index) => {
     const card = document.createElement('article'); card.className = `task${completed[index] ? ' done' : ''}`;
-    card.innerHTML = `<span class="task-number">${String(index+1).padStart(2,'0')} /</span><div><h3></h3><p class="hint"></p></div><form class="answer-form"><input aria-label="Answer for task ${index+1}" placeholder="Type your answer" autocomplete="off" ${completed[index] ? 'disabled' : ''}><button type="submit" ${completed[index] ? 'disabled' : ''}>${completed[index] ? 'Done ✓' : 'Check'}</button></form><div class="feedback" role="status">${completed[index] ? 'Nicely done. This one is complete.' : ''}</div>`;
-    card.querySelector('h3').textContent = task.title; card.querySelector('.hint').textContent = task.hint;
+    card.innerHTML = `<span class="task-number">${String(index+1).padStart(2,'0')} /</span><div class="task-copy"><h3></h3><p class="question"></p><p class="hint"></p></div><form class="answer-form"><input aria-label="Answer for task ${index+1}" placeholder="Type your answer" autocomplete="off" ${completed[index] ? 'disabled' : ''}><button type="submit" ${completed[index] ? 'disabled' : ''}>${completed[index] ? 'Done ✓' : 'Check'}</button></form><div class="feedback" role="status">${completed[index] ? 'Nicely done. This one is complete.' : ''}</div>`;
+    card.querySelector('h3').textContent = task.title; card.querySelector('.question').textContent = task.question; card.querySelector('.hint').textContent = task.hint;
     card.querySelector('form').addEventListener('submit', async event => {
       event.preventDefault(); const input = card.querySelector('input'), feedback = card.querySelector('.feedback');
       try { if (await checkAnswer(task,index,input.value)) { completed[index] = true; save(); updateProgress(); render(); const allDone = completed.every(Boolean); celebrate(allDone); showToast(allDone ? 'ALL SEVEN! You did the thing! ✨' : 'Correct! You absolutely nailed it ✨'); } else { feedback.textContent = 'Not quite! Give it another shot.'; input.setAttribute('aria-invalid','true'); } } catch (_) { feedback.textContent = 'Answer checking needs a secure connection. Open this site on GitHub Pages or localhost.'; }
